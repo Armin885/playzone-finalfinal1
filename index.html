@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PLAYZONE – Browser Gaming Platform</title>
+<meta name="claude:search" content="PLAYZONE is a dark-themed browser gaming portal in the style of Steam or Unblocked Games sites. Visitors browse, search and filter a game library, open a game page with a player and fullscreen mode, and keep favorites and recently played games in their browser. Includes three playable demo games: Snake, Memory and Target Tap.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a0a0f;--panel:#13131b;--panel2:#1b1b27;--line:#2a2a3c;--tx:#ececf6;--mut:#9696b0;--vi:#8b5cf6;--bl:#4f8cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+#side{position:fixed;inset:0 auto 0 0;width:236px;background:var(--panel);border-right:1px solid var(--line);padding:20px 12px;overflow-y:auto;z-index:30;transition:transform .25s}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px;padding:0 10px 18px;background:linear-gradient(90deg,var(--vi),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+#side h2{font-size:13px;font-weight:600;color:var(--mut);margin:20px 10px 6px}
+#side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--mut);transition:background .15s,color .15s}
+#side a:hover{background:var(--panel2);color:var(--tx)}
+#side a.on{background:linear-gradient(90deg,rgba(139,92,246,.28),rgba(79,140,255,.12));color:#fff}
+#side a i{font-style:normal;width:20px;text-align:center}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-left:236px;display:flex;gap:12px;align-items:center;padding:12px 28px;background:rgba(10,10,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,10,15,.95);z-index:25}
+#menu{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer}
+#q{flex:1;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#q:focus{border-color:var(--vi);outline:none}
+main{margin-left:236px;padding:28px;max-width:1280px;outline:none}
+.hero{border-radius:20px;padding:56px 40px;background:radial-gradient(600px 300px at 85% 0,rgba(79,140,255,.35),transparent),radial-gradient(500px 300px at 10% 100%,rgba(139,92,246,.4),transparent),var(--panel);border:1px solid var(--line);margin-bottom:34px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 10px;letter-spacing:-.5px}
+.hero p{color:var(--mut);font-size:18px;margin:0 0 26px}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(90deg,var(--vi),var(--bl));color:#fff;font-weight:600;padding:12px 24px;border-radius:12px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.sec{background:var(--panel2);border:1px solid var(--line)}
+.btn.on{border-color:var(--vi);color:#c9b6ff}
+h2.sec{font-size:22px;margin:34px 0 14px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row a{color:var(--bl);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--vi);box-shadow:0 10px 28px rgba(139,92,246,.25)}
+.cv{aspect-ratio:4/3;display:grid;place-items:center;font-size:56px;overflow:hidden}.cover-img{width:100%;height:100%;object-fit:cover;display:block}
+.ci{padding:12px 14px 14px;display:grid;gap:2px}
+.ci small{color:var(--mut)}
+.pl{margin-top:8px;justify-self:start;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 14px;font-size:14px;transition:background .15s}
+.card:hover .pl{background:var(--vi)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.cat{border-radius:16px;padding:22px 18px;border:1px solid var(--line);display:grid;gap:4px;transition:transform .2s,border-color .2s}
+.cat:hover{transform:translateY(-3px);border-color:var(--bl)}
+.cat span{font-size:30px}.cat small{color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.bar select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:16px;padding:40px;text-align:center}
+.player{height:min(70vh,560px);background:#000;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}
+.player canvas{height:100%;max-width:100%;aspect-ratio:1;touch-action:none;outline:none}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.demo{text-align:center;padding:24px;max-width:460px;color:var(--mut)}.demo span{font-size:64px;display:block}
+.info{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-top:18px}
+.info h1{margin:0 0 4px}.info p{color:var(--mut);max-width:62ch;margin:8px 0 0}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:13px;color:var(--mut)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px;width:min(100%,420px)}
+.mem button{aspect-ratio:1;font-size:34px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;transition:transform .2s,background .2s}
+.mem button.up{background:var(--vi);transform:rotateY(180deg)}.mem button.ok{background:var(--bl);transform:rotateY(180deg)}
+.hud{position:absolute;top:10px;left:14px;color:var(--mut)}
+.tg{position:absolute;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,#fff,var(--vi) 40%,var(--bl));box-shadow:0 0 24px var(--vi)}
+.tt{position:absolute;inset:0}
+footer{margin:50px 0 10px;color:var(--mut);font-size:13px}
+@media(max-width:860px){#side{transform:translateX(-100%)}body.open #side{transform:none;box-shadow:0 0 60px #000}#top,main{margin-left:0}#top{padding:10px 14px}#menu{display:block}main{padding:16px}.hero{padding:36px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="side" aria-label="Main navigation"></nav>
+<header id="top"><button id="menu" aria-label="Open menu">☰</button><input id="q" type="search" placeholder="Search games or categories" aria-label="Search games"></header>
+<main id="main" tabindex="-1"></main>
+<script>
+const CATS=['Arcade','Action','Racing','Sports','Puzzle','Adventure','Multiplayer','Strategy'];
+const CI={Arcade:'🕹️',Action:'💥',Racing:'🏁',Sports:'⚽',Puzzle:'🧩',Adventure:'🗺️',Multiplayer:'👥',Strategy:'♟️'};
+/* Central game library. type: "local" (built-in game), "embed" (licensed https URL, shown in a sandboxed iframe), "demo" (placeholder). */
+const GAMES=[
+{id:'stickman-duell',name:'Stickman-Duell',desc:'Intensives 3D-Duell in Stadt-, Strand- und Neon-Arenen. Spiele zu zweit an einer Tastatur.',cat:'Action',cover:[280,260,'⚔️'],coverImage:'assets/stickman-duell-cover.png',type:'file',src:'games/Stickman-Duell.html',pop:99,date:'2026-12-23'},
+{id:'snake',name:'Neon Snake',desc:'Guide the snake, eat the glowing food and avoid your own tail. Arrow keys, WASD or swipe.',cat:'Arcade',cover:[265,225,'🐍'],type:'local',src:'snake',pop:98,date:'2026-12-01'},
+{id:'memory',name:'Memory Match',desc:'Find all eight pairs in as few moves as possible.',cat:'Puzzle',cover:[200,260,'🧠'],type:'local',src:'memory',pop:90,date:'2026-12-05'},
+{id:'target-tap',name:'Target Tap',desc:'Hit as many targets as you can in 20 seconds.',cat:'Action',cover:[300,220,'🎯'],type:'local',src:'target',pop:84,date:'2026-12-12'},
+{id:'neon-drift',name:'Neon Drift',desc:'Demo entry. A night racing game slot, ready for a licensed HTML5 game.',cat:'Racing',cover:[320,250,'🏎️'],type:'demo',pop:76,date:'2026-11-20'},
+{id:'turbo-lap',name:'Turbo Lap',desc:'Demo entry. Time trial racing slot.',cat:'Racing',cover:[20,300,'🚦'],type:'demo',pop:55,date:'2026-12-14'},
+{id:'pixel-pitch',name:'Pixel Pitch',desc:'Demo entry. Retro football slot.',cat:'Sports',cover:[140,200,'⚽'],type:'demo',pop:70,date:'2026-11-02'},
+{id:'hoop-shot',name:'Hoop Shot',desc:'Demo entry. Basketball shooting slot.',cat:'Sports',cover:[25,330,'🏀'],type:'demo',pop:62,date:'2026-12-16'},
+{id:'maze-runner',name:'Maze Runner',desc:'Demo entry. Exploration slot.',cat:'Adventure',cover:[170,270,'🧭'],type:'demo',pop:66,date:'2026-10-18'},
+{id:'lost-isles',name:'Lost Isles',desc:'Demo entry. Island adventure slot.',cat:'Adventure',cover:[190,150,'🏝️'],type:'demo',pop:48,date:'2026-12-18'},
+{id:'tower-tactics',name:'Tower Tactics',desc:'Demo entry. Tower defense slot.',cat:'Strategy',cover:[240,280,'🏰'],type:'demo',pop:72,date:'2026-09-30'},
+{id:'duel-arena',name:'Duel Arena',desc:'Demo entry. Online multiplayer slot. Needs a licensed game with its own servers.',cat:'Multiplayer',cover:[280,350,'⚔️'],type:'demo',pop:80,date:'2026-11-27'},
+{id:'block-drop',name:'Block Drop',desc:'Demo entry. Falling blocks puzzle slot.',cat:'Puzzle',cover:[210,290,'🧱'],type:'demo',pop:68,date:'2026-12-09'},
+{id:'star-raider',name:'Star Raider',desc:'Demo entry. Space shooter slot.',cat:'Action',cover:[255,215,'🚀'],type:'demo',pop:74,date:'2026-12-07'},
+{id:'coin-quest',name:'Coin Quest',desc:'Demo entry. Platformer slot.',cat:'Arcade',cover:[45,280,'🪙'],type:'demo',pop:58,date:'2026-12-17'}
+];
+const st={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fav=st.get('pz.fav',[]),rec=st.get('pz.rec',[]),stop=null,upd=null;
+const S={q:'',cat:'',sort:'pop'};
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>GAMES.find(g=>g.id===id);
+const bg=g=>`linear-gradient(135deg,hsl(${g.cover[0]} 65% 40%),hsl(${g.cover[1]} 65% 16%))`;
+const card=g=>`<a class="card" href="#g-${g.id}"><div class="cv" style="background:${bg(g)}" aria-hidden="true">${g.coverImage?`<img class="cover-img" src="${esc(g.coverImage)}" alt="">`:g.cover[2]}</div><div class="ci"><b>${esc(g.name)}</b><small>${g.cat}</small><span class="pl">Play</span></div></a>`;
+const grid=L=>L.length?`<div class="grid">${L.map(card).join('')}</div>`:'';
+const NAV=[['home','🏠','Home'],['discover','🧭','Discover'],['popular','🔥','Popular Games'],['recent','🕘','Recently Played'],['favorites','❤️','Favorites'],['all','🎮','All Games']];
+$('#side').innerHTML='<a class="logo" href="#home">PLAYZONE</a>'+NAV.map(n=>`<a href="#${n[0]}" data-r="${n[0]}"><i>${n[1]}</i>${n[2]}</a>`).join('')+'<h2>Categories</h2>'+CATS.map(c=>`<a href="#c-${c.toLowerCase()}" data-r="c-${c.toLowerCase()}"><i>${CI[c]}</i>${c}</a>`).join('');
+const sorts={pop:(a,b)=>b.pop-a.pop,new:(a,b)=>b.date.localeCompare(a.date),az:(a,b)=>a.name.localeCompare(b.name),rec:(a,b)=>rec.indexOf(a.id)-rec.indexOf(b.id)};
+function lib(title,cfg){
+ S.cat=cfg.cat||'';S.sort=cfg.sort||'pop';
+ main.innerHTML=`<h1>${title}</h1><div class="bar">${cfg.cat?'':`<label>Category <select id="fc"><option value="">All</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>`}<label>Sort <select id="fs"><option value="pop">Most popular</option><option value="new">Newly added</option><option value="az">A–Z</option>${cfg.sort==='rec'?'<option value="rec">Last played</option>':''}</select></label></div><div id="res" aria-live="polite"></div>`;
+ const fc=$('#fc'),fs=$('#fs');fs.value=S.sort;
+ upd=()=>{const q=S.q.trim().toLowerCase();
+  const L=GAMES.filter(g=>cfg.pre(g)&&(!S.cat||g.cat===S.cat)&&(!q||(g.name+' '+g.cat).toLowerCase().includes(q))).sort(sorts[S.sort]);
+  $('#res').innerHTML=L.length?grid(L):`<div class="empty">${esc(cfg.empty||'No games found. Try another search or filter.')}</div>`};
+ if(fc)fc.onchange=()=>{S.cat=fc.value;upd()};
+ fs.onchange=()=>{S.sort=fs.value;upd()};upd();
+}
+function home(){
+ const pop=[...GAMES].sort(sorts.pop).slice(0,6),nw=[...GAMES].sort(sorts.new).slice(0,6);
+ main.innerHTML=`<section class="hero"><h1>Find your next favorite game.</h1><p>Thousands of games. One destination.</p><a class="btn" href="#discover">Explore Games</a><a href="#g-stickman-duell" style="display:block;margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:760px"><img src="assets/stickman-duell-cover.png" alt="Stickman-Duell – PLAYZONE" style="display:block;width:100%;height:auto"></a><p style="font-size:14px;margin:10px 0 0">FEATURED GAME · STICKMAN-DUELL</p></section>
+ <div class="row"><h2 class="sec" style="margin-top:0">Popular Games</h2><a href="#popular">See all</a></div>${grid(pop)}
+ <div class="row"><h2 class="sec">Recently Added</h2><a href="#discover">See all</a></div>${grid(nw)}
+ <h2 class="sec">Categories</h2><div class="cats">${CATS.map(c=>{const n=GAMES.filter(g=>g.cat===c).length,h=(CATS.indexOf(c)*37+250)%360;return`<a class="cat" href="#c-${c.toLowerCase()}" style="background:linear-gradient(135deg,hsl(${h} 50% 22%),var(--panel))"><span aria-hidden="true">${CI[c]}</span><b>${c}</b><small>${n} game${n===1?'':'s'}</small></a>`}).join('')}</div>
+ <footer>PLAYZONE demo build. Games marked "Demo entry" are placeholders until licensed HTML5 games are added.</footer>`;
+}
+function gamePage(g){
+ rec=[g.id,...rec.filter(x=>x!==g.id)].slice(0,12);st.set('pz.rec',rec);
+ const rel=GAMES.filter(x=>x.cat===g.cat&&x!==g).concat(GAMES.filter(x=>x.cat!==g.cat&&x!==g)).slice(0,4);
+ main.innerHTML=`<div class="player" id="pl" role="region" aria-label="Game player"></div>
+ <div class="info"><div><h1>${esc(g.name)}</h1><span class="tag">${g.cat}</span><p>${esc(g.desc)}</p></div><div><button class="btn sec" id="fb"></button> <button class="btn" id="fs">Fullscreen</button></div></div>
+ <h2 class="sec">Similar games</h2>${grid(rel)}`;
+ const fb=$('#fb'),pl=$('#pl');
+ const paint=()=>{const on=fav.includes(g.id);fb.textContent=on?'♥ In favorites':'♡ Add to favorites';fb.className='btn sec'+(on?' on':'');fb.setAttribute('aria-pressed',on)};paint();
+ fb.onclick=()=>{fav=fav.includes(g.id)?fav.filter(x=>x!==g.id):[g.id,...fav];st.set('pz.fav',fav);paint()};
+ $('#fs').onclick=()=>{try{(pl.requestFullscreen||pl.webkitRequestFullscreen).call(pl)}catch(e){}};
+ if(g.type==='local')stop=LOCAL[g.src](pl);
+ else if(g.type==='file'){const f=document.createElement('iframe');f.src=g.src;f.title=g.name;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock allow-forms');f.allow='fullscreen';pl.append(f)}
+ else if(g.type==='embed'&&/^https:\/\//.test(g.src||'')){const f=document.createElement('iframe');f.src=g.src;f.title=g.name;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock');f.referrerPolicy='no-referrer';f.allow='fullscreen';pl.append(f)}
+ else pl.innerHTML=`<div class="demo"><span aria-hidden="true">${g.cover[2]}</span><p>This is a demo slot. Add a licensed HTML5 game by setting <code>type</code> and <code>src</code> for this entry in the game library.</p></div>`;
+}
+const LOCAL={
+snake(el){const c=document.createElement('canvas');c.width=c.height=400;c.tabIndex=0;c.setAttribute('aria-label','Snake game');el.append(c);const x=c.getContext('2d');let s,d,f,over,sc,t;
+ const init=()=>{s=[[10,10],[9,10],[8,10]];d=[1,0];f=[15,10];over=0;sc=0};
+ const draw=()=>{x.fillStyle='#0a0a0f';x.fillRect(0,0,400,400);x.fillStyle='#4f8cff';x.fillRect(f[0]*20+3,f[1]*20+3,14,14);x.fillStyle='#8b5cf6';s.forEach(p=>x.fillRect(p[0]*20+1,p[1]*20+1,18,18));x.fillStyle='#ececf6';x.font='16px system-ui';x.fillText('Score '+sc,8,20);if(over){x.textAlign='center';x.fillText('Game over. Press Space or tap to restart.',200,200);x.textAlign='start'}};
+ const tick=()=>{if(over)return;const h=[s[0][0]+d[0],s[0][1]+d[1]];if(h[0]<0||h[1]<0||h[0]>19||h[1]>19||s.some(p=>p[0]===h[0]&&p[1]===h[1])){over=1;draw();return}s.unshift(h);if(h[0]===f[0]&&h[1]===f[1]){sc++;f=[Math.random()*20|0,Math.random()*20|0]}else s.pop();draw()};
+ const dir=(a,b)=>{if(a+d[0]||b+d[1])d=[a,b]};
+ const K={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
+ const kd=e=>{if(K[e.key]){e.preventDefault();dir(...K[e.key])}else if(e.key===' '&&over){e.preventDefault();init()}};
+ let tx,ty;c.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;if(over)init()},{passive:true});
+ c.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?dir(dx>0?1:-1,0):dir(0,dy>0?1:-1)});
+ document.addEventListener('keydown',kd);init();draw();t=setInterval(tick,120);c.focus({preventScroll:true});
+ return()=>{clearInterval(t);document.removeEventListener('keydown',kd)}},
+memory(el){const E=['🚀','🎧','🍕','🌙','⚡','🎲','🔮','🐙'];const deck=[...E,...E].sort(()=>Math.random()-.5);let open=[],lock=0,moves=0,done=0;
+ const w=document.createElement('div');w.className='mem';const info=document.createElement('div');info.className='hud';info.textContent='Moves 0';el.append(w,info);
+ deck.forEach((e,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>{if(lock||b.className)return;b.textContent=e;b.className='up';b.setAttribute('aria-label',e);open.push([b,e]);if(open.length===2){moves++;info.textContent='Moves '+moves;const[[a,ea],[c,ec]]=open;open=[];if(ea===ec){a.className=c.className='ok';if(++done===8)info.textContent='Solved in '+moves+' moves!'}else{lock=1;setTimeout(()=>{[a,c].forEach(z=>{z.className='';z.textContent='';z.setAttribute('aria-label','Card')});lock=0},700)}}};w.append(b)});
+ return()=>{}},
+target(el){el.innerHTML='<div class="tt" id="tt"></div>';const a=$('#tt');const h=document.createElement('div');h.className='hud';a.append(h);let sc=0,left=0,t,run=0;
+ const btn=document.createElement('button');btn.className='tg';btn.setAttribute('aria-label','Target');
+ const move=()=>{btn.style.left=Math.random()*(a.clientWidth-60)+'px';btn.style.top=Math.random()*(a.clientHeight-60)+30+'px'};
+ const show=()=>h.textContent=run?`Score ${sc} · ${left}s`:(sc?`Final score ${sc}. Tap the target to play again.`:'Tap the target to start.');
+ btn.onclick=()=>{if(!run){run=1;sc=0;left=20;t=setInterval(()=>{left--;if(left<=0){clearInterval(t);run=0}show()},1000)}else sc++;move();show()};
+ a.append(btn);move();show();return()=>clearInterval(t)}
+};
+function route(){
+ if(stop){stop();stop=null}upd=null;
+ const r=location.hash.slice(1)||'home';document.body.classList.remove('open');
+ document.querySelectorAll('#side a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(r.startsWith('g-')&&a.dataset.r==='c-'+(byId(r.slice(2))||{cat:''}).cat.toLowerCase())));
+ const all=()=>true;
+ if(r==='home')home();
+ else if(r==='discover')lib('Discover',{pre:all,sort:'new'});
+ else if(r==='popular')lib('Popular Games',{pre:all});
+ else if(r==='all')lib('All Games',{pre:all,sort:'az'});
+ else if(r==='recent')lib('Recently Played',{pre:g=>rec.includes(g.id),sort:'rec',empty:'Nothing played yet. Open a game and it shows up here.'});
+ else if(r==='favorites')lib('Favorites',{pre:g=>fav.includes(g.id),empty:'No favorites yet. Use the heart button on a game page to save one.'});
+ else if(r.startsWith('c-')){const c=CATS.find(x=>x.toLowerCase()===r.slice(2));c?lib(c,{pre:all,cat:c}):home()}
+ else if(r.startsWith('g-')&&byId(r.slice(2)))gamePage(byId(r.slice(2)));
+ else home();
+ window.scrollTo(0,0);if(r!=='home')main.focus({preventScroll:true});
+}
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(upd)upd();else if(S.q.trim()){location.hash='all'}});
+$('#menu').onclick=()=>document.body.classList.toggle('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+main.addEventListener('click',()=>document.body.classList.remove('open'));
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
